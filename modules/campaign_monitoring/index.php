@@ -444,8 +444,12 @@ function manejarMonitoreo_checkStatus($module_name, $smarty, $sDirLocalPlantilla
         	// Llamada ya no está esperando agente
             $respuesta['activecalls']['remove'][] = array('callid' => $estadoCliente['activecalls'][$k]['callid']);
             unset($estadoCliente['activecalls'][$k]);
-        } elseif ($estadoCliente['activecalls'][$k]['callstatus'] != $estadoCampania['activecalls'][$k]['callstatus']) {
-        	// Llamada ha cambiado de estado
+        } elseif ($estadoCliente['activecalls'][$k]['callstatus'] != $estadoCampania['activecalls'][$k]['callstatus']
+            || $estadoCliente['activecalls'][$k]['trunk'] != $estadoCampania['activecalls'][$k]['trunk']) {
+            // Llamada ha cambiado de estado, o ya se conoce su troncal: una
+            // llamada por plan de marcado la recibe estando aún en Placing
+            // EN: The call changed status, or its trunk is known now: a
+            // dial-plan call gets it while its status is still Placing
             $respuesta['activecalls']['update'][] = formatoLlamadaNoConectada($estadoCampania['activecalls'][$k]);
             $estadoCliente['activecalls'][$k] = $estadoCampania['activecalls'][$k];
         }
