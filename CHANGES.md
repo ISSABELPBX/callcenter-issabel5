@@ -7,6 +7,10 @@ entries) and `CHANGELOG_OLD.md` (release notes up to 5.0.0-10).
 
 ---
 
+## 5.5.42
+
+- Bug fix: Campaign Monitoring shows the trunk of a new call that dials by dial plan without a page reload; until now the Trunk column stayed empty until the call was answered or the page reloaded
+
 ## 5.5.41
 
 - Bug fix: an outgoing campaign on a custom trunk dials. The trunk list no longer strips `$OUTNUM$@` from custom trunks; the dialer could not dial a stripped value such as `PJSIP/provider` (from `PJSIP/$OUTNUM$@provider`)
