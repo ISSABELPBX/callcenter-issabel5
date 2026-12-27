@@ -1,7 +1,7 @@
 # ECCP Protocol v0.1
 **Revision 5 | Status: Beta**
 
-XML-based protocol for communication between external applications and the Issabel Call Center engine via TCP port **20005**, always **TLS encrypted**.
+XML-based protocol for communication between external applications and the Call Center Community Edition engine via TCP port **20005**, always **TLS encrypted**.
 
 ---
 

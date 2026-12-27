@@ -188,10 +188,10 @@ Main log opened correctly
 ----------------------------------------
 $sBannerLog
       (PHP implementation, v1.0)
-         Powered by Issabel
+     Call Center Community Edition
 
      Please report bugs/issues at:
-  https://github.com/IssabelFoundation
+  https://github.com/ISSABELPBX/callcenter-issabel5/issues
 ----------------------------------------
 BANNEREND;
         $oMainLog->output($sBanner);

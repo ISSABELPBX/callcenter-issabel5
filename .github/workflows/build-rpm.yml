@@ -162,6 +162,6 @@ jobs:
           gh release view "$tag" -R "$GITHUB_REPOSITORY" ||
               gh release create "$tag" -R "$GITHUB_REPOSITORY" \
                   --target "$GITHUB_SHA" \
-                  --title "issabel-callcenter-ce ${VERSION}" --generate-notes
+                  --title "Call Center Community Edition ${VERSION}" --generate-notes
           gh release upload "$tag" --clobber -R "$GITHUB_REPOSITORY" \
               "issabel-callcenter-ce-${VERSION}-"*.rpm

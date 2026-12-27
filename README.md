@@ -1,17 +1,4 @@
-```
-  ___               _          _ 
- |_ _|___ ___  __ _| |__   ___| |
-  | |/ __/ __|/ _` | '_ \ / _ \ |
-  | |\__ \__ \ (_| | |_) |  __/ |
- |___|___/___/\__,_|_.__/ \___|_|
-```
-
-Issabel is an open source distribution and GUI for Unified Communications systems forked from Elastix&copy;
-
-It uses the [Asterisk©](http://www.asterisk.org/ "Asterisk Home Page") open source PBX software as its core.
-
-
-Callcenter Issabel 5
+Call Center Community Edition for [Issabel v5](https://www.issabel.org/)
 ==========
 
 Call Center Module for Issabel V5, Updated for installing on rocky 8 , with php compatiblle with v7.4 up to v8.0 , In callback and agent modes. 
@@ -88,4 +75,11 @@ GPLv2 or Later
 
 >You should have received a copy of the GNU General Public License
 >along with this program; if not, write to the Free Software
->Foundation, Inc., 51 Franklin Street, Fifth Floor, Bosto
+>Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+
+Trademarks
+----
+
+[Issabel](https://www.issabel.org/ "Issabel Home Page") is an open source distribution and GUI for Unified Communications systems forked from Elastix&copy;
+
+It uses the [Asterisk©](http://www.asterisk.org/ "Asterisk Home Page") open source PBX software as its core.

@@ -491,8 +491,8 @@ function instalarContextosEspeciales($astMajor = 18)
         $sContextos = '
 ; Scheduled call context for callback campaigns
 [llamada_agendada]
-exten => _X.,1,NoOP("Issabel CallCenter: AGENTCHANNEL=${AGENTCHANNEL}")
-exten => _X.,n,NoOP("Issabel CallCenter: QUEUE_MONITOR_FORMAT=${QUEUE_MONITOR_FORMAT}")
+exten => _X.,1,NoOP("Call Center Community Edition: AGENTCHANNEL=${AGENTCHANNEL}")
+exten => _X.,n,NoOP("Call Center Community Edition: QUEUE_MONITOR_FORMAT=${QUEUE_MONITOR_FORMAT}")
 exten => _X.,n,GotoIf($["${QUEUE_MONITOR_FORMAT}" = ""]?skiprecord)
 exten => _X.,n,Set(CALLFILENAME=${STRFTIME(${EPOCH},,%Y%m%d-%H%M%S)}-${UNIQUEID})
 exten => _X.,n,MixMonitor(${MIXMON_DIR}${CALLFILENAME}.${MIXMON_FORMAT},,${MIXMON_POST})
@@ -512,27 +512,27 @@ exten => h,1,Macro(hangupcall,)
 ; app_agent_pool contexts (Asterisk 12+)
 ; Agent type login, request, and attended transfer contexts
 [agent-login]
-exten => _X.,1,NoOp(Issabel CallCenter: Agent Login for ${EXTEN})
+exten => _X.,1,NoOp(Call Center Community Edition: Agent Login for ${EXTEN})
  same => n,AgentLogin(${EXTEN})
  same => n,Macro(hangupcall,)
 
 [atxfer-complete]
-exten => _X.,1,NoOp(Issabel CallCenter: Attended transfer completion - agent ${EXTEN} re-entering AgentLogin)
+exten => _X.,1,NoOp(Call Center Community Edition: Attended transfer completion - agent ${EXTEN} re-entering AgentLogin)
  same => n,AgentLogin(${EXTEN},s)
  same => n,Macro(hangupcall,)
 
 [agents]
-exten => _X.,1,NoOp(Issabel CallCenter: Connecting to Agent ${EXTEN})
+exten => _X.,1,NoOp(Call Center Community Edition: Connecting to Agent ${EXTEN})
  same => n,AgentRequest(${EXTEN})
  same => n,Macro(hangupcall,)
 
 ; Attended transfer contexts for Agent type (app_agent_pool)
 ; Used when DTMF hooks are lost after Local channel optimization
 [atxfer-hold]
-exten => s,1,NoOp(Issabel CallCenter: Attended Transfer - Caller on hold)
+exten => s,1,NoOp(Call Center Community Edition: Attended Transfer - Caller on hold)
  same => n,Answer()
  same => n,MusicOnHold(,1800)
- same => n,NoOp(Issabel CallCenter: Attended transfer hold expired - releasing caller)
+ same => n,NoOp(Call Center Community Edition: Attended transfer hold expired - releasing caller)
  same => n,Hangup()
 
 ; Reconnect the current channel with the held caller channel given in ARG1.
@@ -554,7 +554,7 @@ exten => s,1,NoOp(Issabel CallCenter: Attended Transfer - Caller on hold)
 ; caller has genuinely gone) and LOOP are final and return at once; only FAILURE
 ; is retried.
 [atxfer-rebridge]
-exten => s,1,NoOp(Issabel CallCenter: reconnecting ${CHANNEL} with held caller ${ARG1})
+exten => s,1,NoOp(Call Center Community Edition: reconnecting ${CHANNEL} with held caller ${ARG1})
  same => n,Set(ATXFER_REBRIDGE_TRIES=0)
  same => n,GotoIf($["${ARG1}" = ""]?nochan)
  same => n(try),Set(ATXFER_REBRIDGE_TRIES=$[${ATXFER_REBRIDGE_TRIES} + 1])
@@ -568,19 +568,19 @@ exten => s,1,NoOp(Issabel CallCenter: reconnecting ${CHANNEL} with held caller $
 ; the callcenter_hold lot caps them with its own parkingtime, so a Bridge()
 ; failure here is an expected outcome and not a stranding.
  same => n(giveup),GotoIf($["${ARG2}" = "yes"]?done)
- same => n,Log(WARNING,Issabel CallCenter: no se pudo reconectar ${CHANNEL} con el cliente retenido ${ARG1} tras ${ATXFER_REBRIDGE_TRIES} intentos - se libera al cliente | EN: could not reconnect ${CHANNEL} with held caller ${ARG1} after ${ATXFER_REBRIDGE_TRIES} attempts - releasing the caller)
+ same => n,Log(WARNING,Call Center Community Edition: no se pudo reconectar ${CHANNEL} con el cliente retenido ${ARG1} tras ${ATXFER_REBRIDGE_TRIES} intentos - se libera al cliente | EN: could not reconnect ${CHANNEL} with held caller ${ARG1} after ${ATXFER_REBRIDGE_TRIES} attempts - releasing the caller)
  same => n,SoftHangup(${ARG1})
  same => n,Goto(done)
- same => n(nochan),Log(WARNING,Issabel CallCenter: no hay canal de cliente retenido que reconectar | EN: no held caller channel to reconnect with)
- same => n(done),NoOp(Issabel CallCenter: reconnect finished BRIDGERESULT=${BRIDGERESULT} attempts=${ATXFER_REBRIDGE_TRIES})
+ same => n(nochan),Log(WARNING,Call Center Community Edition: no hay canal de cliente retenido que reconectar | EN: no held caller channel to reconnect with)
+ same => n(done),NoOp(Call Center Community Edition: reconnect finished BRIDGERESULT=${BRIDGERESULT} attempts=${ATXFER_REBRIDGE_TRIES})
  same => n,Return()
 
 [atxfer-consult]
-exten => _X.,1,NoOp(Issabel CallCenter: Attended Transfer - Consulting ${EXTEN})
+exten => _X.,1,NoOp(Call Center Community Edition: Attended Transfer - Consulting ${EXTEN})
  same => n,Set(__ATXFER_HELD_CHAN=${ATXFER_HELD_CHAN})
  same => n,Set(AGENT_NUM=${ATXFER_AGENT_NUM})
  same => n,Dial(Local/${EXTEN}@from-internal/n,120,gF(atxfer-bridge^s^1)U(atxfer-consult-answered^${AGENT_NUM}))
- same => n,NoOp(Issabel CallCenter: Consultation ended DIALSTATUS=${DIALSTATUS} - reconnecting with caller)
+ same => n,NoOp(Call Center Community Edition: Consultation ended DIALSTATUS=${DIALSTATUS} - reconnecting with caller)
  same => n,UserEvent(ConsultationEnd,Agent: Agent/${AGENT_NUM},Status: ${DIALSTATUS})
  same => n,Gosub(atxfer-rebridge,s,1(${ATXFER_HELD_CHAN},${ATXFER_ON_HOLD}))
  same => n,GotoIf($["${ATXFER_ON_HOLD}" = "yes"]?holdwait)
@@ -591,12 +591,12 @@ exten => _X.,1,NoOp(Issabel CallCenter: Attended Transfer - Consulting ${EXTEN})
  same => n,Goto(atxfer-complete,${AGENT_NUM},1)
 
 [atxfer-consult-answered]
-exten => s,1,NoOp(Issabel CallCenter: Attended transfer consult answered by colleague for Agent/${ARG1})
+exten => s,1,NoOp(Call Center Community Edition: Attended transfer consult answered by colleague for Agent/${ARG1})
  same => n,UserEvent(ConsultationAnswered,Agent: Agent/${ARG1},Channel: ${CHANNEL})
  same => n,Return()
 
 [atxfer-unhold]
-exten => s,1,NoOp(Issabel CallCenter: Agent retrieving call from hold via Bridge)
+exten => s,1,NoOp(Call Center Community Edition: Agent retrieving call from hold via Bridge)
  same => n,Bridge(${ATXFER_PARKED_CHAN})
  same => n,GotoIf($["${ATXFER_ON_HOLD}" = "yes"]?holdwait)
  same => n,Goto(atxfer-complete,${AGENT_NUM},1)
@@ -606,7 +606,7 @@ exten => s,1,NoOp(Issabel CallCenter: Agent retrieving call from hold via Bridge
  same => n,Goto(atxfer-unhold,s,1)
 
 [atxfer-cancel-consult]
-exten => s,1,NoOp(Issabel CallCenter: Cancelling consultation - reconnecting agent to caller)
+exten => s,1,NoOp(Call Center Community Edition: Cancelling consultation - reconnecting agent to caller)
  same => n,UserEvent(ConsultationEnd,Agent: Agent/${ATXFER_AGENT_NUM})
  same => n,Gosub(atxfer-rebridge,s,1(${ATXFER_HELD_CHAN},${ATXFER_ON_HOLD}))
  same => n,GotoIf($["${ATXFER_ON_HOLD}" = "yes"]?holdwait)
@@ -617,7 +617,7 @@ exten => s,1,NoOp(Issabel CallCenter: Cancelling consultation - reconnecting age
  same => n,Goto(atxfer-cancel-consult,s,1)
 
 [atxfer-bridge]
-exten => s,1,NoOp(Issabel CallCenter: Transfer complete - bridging target with held caller)
+exten => s,1,NoOp(Call Center Community Edition: Transfer complete - bridging target with held caller)
  same => n,Bridge(${ATXFER_HELD_CHAN})
  same => n,Hangup()
 
@@ -630,7 +630,7 @@ exten => s,1,NoOp(Issabel CallCenter: Transfer complete - bridging target with h
 ; 20-second busy tone from from-internal failure handling; busy and DND are
 ; checked by the dialer before the consultation is ever placed.
 [cbxfer-consult]
-exten => _X.,1,NoOp(Issabel CallCenter: Callback attended transfer - consulting ${EXTEN})
+exten => _X.,1,NoOp(Call Center Community Edition: Callback attended transfer - consulting ${EXTEN})
  same => n,Set(__ATXFER_HELD_CHAN=${ATXFER_HELD_CHAN})
  same => n,Set(AGENT_ID=${ATXFER_AGENT_ID})
  same => n,Set(CLEAN_EXTEN=${FILTER(0123456789,${EXTEN})})
@@ -638,26 +638,26 @@ exten => _X.,1,NoOp(Issabel CallCenter: Callback attended transfer - consulting 
  same => n,Set(DIAL_DEVICE=${DB(DEVICE/${CLEAN_EXTEN}/dial)})
  same => n,ExecIf($["${DIAL_DEVICE:0:5}" = "PJSIP"]?Set(DIAL_DEVICE=${PJSIP_DIAL_CONTACTS(${CLEAN_EXTEN})}))
  same => n,ExecIf($["${DIAL_DEVICE}" = ""]?Set(DIAL_DEVICE=Local/${CLEAN_EXTEN}@from-internal/n))
- same => n,NoOp(Issabel CallCenter: Callback consult dial: ${DIAL_DEVICE})
+ same => n,NoOp(Call Center Community Edition: Callback consult dial: ${DIAL_DEVICE})
  same => n,Dial(${DIAL_DEVICE},120,gF(atxfer-bridge^s^1)U(cbxfer-consult-answered^${AGENT_ID}))
- same => n,NoOp(Issabel CallCenter: Callback consultation ended DIALSTATUS=${DIALSTATUS} - reconnecting with caller)
+ same => n,NoOp(Call Center Community Edition: Callback consultation ended DIALSTATUS=${DIALSTATUS} - reconnecting with caller)
  same => n,UserEvent(ConsultationEnd,Agent: ${AGENT_ID},Status: ${DIALSTATUS})
  same => n,Gosub(atxfer-rebridge,s,1(${ATXFER_HELD_CHAN}))
  same => n,Hangup()
 
 [cbxfer-consult-answered]
-exten => s,1,NoOp(Issabel CallCenter: Callback consult answered by colleague for ${ARG1})
+exten => s,1,NoOp(Call Center Community Edition: Callback consult answered by colleague for ${ARG1})
  same => n,UserEvent(ConsultationAnswered,Agent: ${ARG1},Channel: ${CHANNEL})
  same => n,Return()
 
 [cbxfer-cancel-consult]
-exten => s,1,NoOp(Issabel CallCenter: Cancelling callback consultation - reconnecting agent to caller)
+exten => s,1,NoOp(Call Center Community Edition: Cancelling callback consultation - reconnecting agent to caller)
  same => n,UserEvent(ConsultationEnd,Agent: ${ATXFER_AGENT_ID})
  same => n,Gosub(atxfer-rebridge,s,1(${ATXFER_HELD_CHAN}))
  same => n,Hangup()
 
 [cbxfer-done]
-exten => s,1,NoOp(Issabel CallCenter: Callback consultation terminated - releasing agent channel)
+exten => s,1,NoOp(Call Center Community Edition: Callback consultation terminated - releasing agent channel)
  same => n,Hangup()
 ';
         } else {
@@ -670,21 +670,21 @@ exten => s,1,NoOp(Issabel CallCenter: Callback consultation terminated - releasi
 ; Attended transfer context for callback agents (SIP/IAX2/PJSIP) - Asterisk 11/13
 ; Dials device directly to avoid busy tone delay from from-internal failure handling
 [cbext-atxfer]
-exten => _X.,1,NoOp(Issabel CallCenter: Callback attended transfer routing for ${EXTEN})
+exten => _X.,1,NoOp(Call Center Community Edition: Callback attended transfer routing for ${EXTEN})
  same => n,Set(CLEAN_EXTEN=${FILTER(0123456789,${EXTEN})})
  same => n,ExecIf($["${CLEAN_EXTEN}" = ""]?Set(CLEAN_EXTEN=${EXTEN}))
  same => n,Set(DIAL_DEVICE=${DB(DEVICE/${CLEAN_EXTEN}/dial)})
  same => n,GotoIf($["${DIAL_DEVICE}" != ""]?direct)
- same => n(fallback),NoOp(Issabel CallCenter: No device found for ${CLEAN_EXTEN} - routing via from-internal)
+ same => n(fallback),NoOp(Call Center Community Edition: No device found for ${CLEAN_EXTEN} - routing via from-internal)
  same => n,Dial(Local/${CLEAN_EXTEN}@from-internal/n,120)
  same => n,Hangup()
- same => n(direct),NoOp(Issabel CallCenter: Direct device dial: ${DIAL_DEVICE})
+ same => n(direct),NoOp(Call Center Community Edition: Direct device dial: ${DIAL_DEVICE})
  same => n,GotoIf($["${DIAL_DEVICE:0:5}" = "PJSIP"]?pjsip)
  same => n,Dial(${DIAL_DEVICE},120)
  same => n,Hangup()
  same => n(pjsip),Set(PJSIP_CONTACTS=${PJSIP_DIAL_CONTACTS(${CLEAN_EXTEN})})
  same => n,ExecIf($["${PJSIP_CONTACTS}" = ""]?Set(PJSIP_CONTACTS=${DIAL_DEVICE}))
- same => n,NoOp(Issabel CallCenter: PJSIP dial: ${PJSIP_CONTACTS})
+ same => n,NoOp(Call Center Community Edition: PJSIP dial: ${PJSIP_CONTACTS})
  same => n,Dial(${PJSIP_CONTACTS},120)
  same => n,Hangup()
 ';

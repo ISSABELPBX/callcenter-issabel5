@@ -1,5 +1,5 @@
-# Spec for the Issabel Call Center community module (callcenter-issabel5),
-# packaged as issabel-callcenter-ce (Community Edition) - deliberately NOT
+# Spec for Call Center Community Edition (the callcenter-issabel5
+# repository), packaged as issabel-callcenter-ce - deliberately NOT
 # issabel-callcenter, the previous package, still offered by the Issabel 5
 # repos: this package is neither an alternative nor an update for it,
 # replaces nothing (no Obsoletes), and rpm's own file-conflict check already
@@ -28,7 +28,7 @@
 %{!?cc_release:%{error:cc_release is not defined - build with build/5.0/build-rpm.sh}}
 %{!?cc_date:%{error:cc_date is not defined - build with build/5.0/build-rpm.sh}}
 
-Summary: Issabel v5 Call Center Community Edition
+Summary: Call Center Community Edition for Issabel v5
 Name:    issabel-callcenter-ce
 Version: %{cc_version}
 Release: %{cc_release}%{?dist}
@@ -45,7 +45,7 @@ Requires: mariadb
 Requires: openssl
 
 %description
-Issabel Call Center module for Issabel 5: predictive dialer, agent console,
+Call Center Community Edition for Issabel v5: predictive dialer, agent console,
 campaigns and reports. Runs the issabeldialer daemon (ECCP over TLS) against
 Asterisk 13, 16, 18 or 20.
 
@@ -134,7 +134,7 @@ fi
 case "$ASTERISK_VERSION" in
     13|16|18|20) ;;
     *)
-        echo "Error: Issabel CallCenter requires Asterisk 13, 16, 18 or 20." >&2
+        echo "Error: Call Center Community Edition requires Asterisk 13, 16, 18 or 20." >&2
         echo "Detected Asterisk version: $ASTERISK_VERSION" >&2
         echo "Installation aborted - nothing was installed or modified." >&2
         exit 1
@@ -264,5 +264,5 @@ exit 0
 %dir %attr(0750,asterisk,asterisk) /var/log/callcenter-module
 
 %changelog
-* %{cc_date} Issabel CallCenter community <https://t.me/IssabelPBXip> - %{cc_version}-%{cc_release}
+* %{cc_date} Call Center Community Edition <https://t.me/IssabelPBXip> - %{cc_version}-%{cc_release}
 - See CHANGES.md in the callcenter-issabel5 repository.
