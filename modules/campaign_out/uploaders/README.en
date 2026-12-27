@@ -1,13 +1,13 @@
 Custom contact uploader plugin support
 --------------------------------------
 
-In order to integrate Issabel CallCenter to the workflow of a particular client,
-it might be useful to upload outgoing campaign contacts read from a source other
-than a CSV file. For example, contacts coming from a query on an external
-database, or consumed from a webservice. To integrate these scenarios, this
-document exposes a standard model and API for writing code that inserts contacts
-from a custom source into a campaign, without having to patch the core files in
-the campaign module.
+In order to integrate Call Center Community Edition to the workflow of a
+particular client, it might be useful to upload outgoing campaign contacts read
+from a source other than a CSV file. For example, contacts coming from a query
+on an external database, or consumed from a webservice. To integrate these
+scenarios, this document exposes a standard model and API for writing code that
+inserts contacts from a custom source into a campaign, without having to patch
+the core files in the campaign module.
 
 File organization
 -----------------

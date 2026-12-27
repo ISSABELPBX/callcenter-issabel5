@@ -5,17 +5,17 @@ NC='\033[0m' # No Color
 
 usage() {
     cat <<EOF
-Issabel Call Center uninstaller
+Call Center Community Edition uninstaller
 
 Usage: $(basename "$0") [options]
 
 Options:
   -h, --help   Show this help and exit
 
-Run as root. Removes the Issabel Call Center dialer and its web modules, then
-asks whether to drop the call_center MySQL database. Answer 'n' to keep your
-agents, campaigns, calls, forms, breaks and reports so a later installation can
-reuse them; 'y' starts from an empty database.
+Run as root. Removes the Call Center Community Edition dialer and its web
+modules, then asks whether to drop the call_center MySQL database. Answer 'n'
+to keep your agents, campaigns, calls, forms, breaks and reports so a later
+installation can reuse them; 'y' starts from an empty database.
 EOF
 }
 

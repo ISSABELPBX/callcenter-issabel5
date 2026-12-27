@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Unified installation script for Issabel CallCenter.
+# Unified installation script for Call Center Community Edition.
 # Run with --help for usage; the usage() function below is the authoritative
 # description of what this installer does.
 
@@ -42,7 +42,7 @@ fi
 
 usage() {
     cat <<EOF
-Issabel Call Center ${REPO_VERSION} installer
+Call Center Community Edition ${REPO_VERSION} installer
 
 Usage: $(basename "$0") [options]
 
@@ -139,10 +139,10 @@ if [ "$LOCAL_INSTALL" = true ]; then
         exit 1
     fi
 
-    echo -e "${GREEN}Installing Issabel CallCenter from local directory: $REPO_ROOT${NC}"
+    echo -e "${GREEN}Installing Call Center Community Edition from local directory: $REPO_ROOT${NC}"
     WORK_DIR="$REPO_ROOT"
 else
-    echo -e "${GREEN}Installing Issabel CallCenter from GitHub: ${GITHUB_ACCOUNT}/callcenter-issabel5${NC}"
+    echo -e "${GREEN}Installing Call Center Community Edition from GitHub: ${GITHUB_ACCOUNT}/callcenter-issabel5${NC}"
 
     # Install git if not present
     if ! command -v git &> /dev/null; then
@@ -199,7 +199,7 @@ fi
 # The refusal for an installation that cannot be updated in place. $1, when
 # non-empty, is the one-line reason.
 refuse_existing_install() {
-    echo -e "${RED}Error: an Issabel CallCenter dialer is already installed on this system.${NC}"
+    echo -e "${RED}Error: a Call Center Community Edition dialer is already installed on this system.${NC}"
     [ -n "${1:-}" ] && echo -e "${YELLOW}$1${NC}"
     if [ -n "$INSTALLED_VERSION" ]; then
         echo -e "${YELLOW}Installed version: ${INSTALLED_VERSION}${NC}"
@@ -314,7 +314,7 @@ fi
 case "$ASTERISK_VERSION" in
     13|16|18|20) ;;
     *)
-        echo -e "${RED}Error: Issabel CallCenter ${REPO_VERSION} requires Asterisk 13, 16, 18 or 20.${NC}"
+        echo -e "${RED}Error: Call Center Community Edition ${REPO_VERSION} requires Asterisk 13, 16, 18 or 20.${NC}"
         echo -e "${RED}Detected Asterisk version: ${ASTERISK_VERSION}${NC}"
         echo -e "${RED}Installation aborted - nothing was installed or modified.${NC}"
         exit 1
@@ -357,7 +357,7 @@ if [ -f "$DASHBOARD_INDEX" ]; then
 \
         $arrSERVICES["Dialer"]["status_service"]   = $this->_existPID_ByFile("/opt/issabel/dialer/dialerd.pid","issabeldialer");\
         $arrSERVICES["Dialer"]["activate"]     = $this->_isActivate("issabeldialer");\
-        $arrSERVICES["Dialer"]["name_service"]     = "Issabel Call Center Service";' "$DASHBOARD_INDEX"
+        $arrSERVICES["Dialer"]["name_service"]     = "Call Center Community Edition";' "$DASHBOARD_INDEX"
     fi
 
     # 4. Fix _existService() to check /etc/systemd/system/ (for systemd services installed in /etc)
@@ -487,7 +487,7 @@ fi
 
 echo
 echo -e "${GREEN}============================================${NC}"
-echo -e "${GREEN}Issabel CallCenter ${REPO_VERSION} installation complete!${NC}"
+echo -e "${GREEN}Call Center Community Edition ${REPO_VERSION} installation complete!${NC}"
 echo -e "${GREEN}============================================${NC}"
 echo
 

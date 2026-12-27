@@ -1,4 +1,4 @@
-# TODO - Call Center Issabel 5
+# TODO - Call Center Community Edition
 
 Unresolved issues for the call center module. Items are sorted by urgency (Critical → High → Medium → Low). Within each urgency level, untouched items appear first, followed by partially solved items.
 

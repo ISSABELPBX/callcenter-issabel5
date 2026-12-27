@@ -7,7 +7,7 @@ Objetivo
 --------
 El protocolo ECCP es un protocolo basado en XML cuya finalidad es la de proveer 
 de un API de comunicaciones a través de un puerto TCP para que aplicaciones externas
-puedan comunicarse con el motor de call center que provee Issabel.
+puedan comunicarse con el motor de Call Center Community Edition.
 
 La carencia de un mecanismo de comunicación entre el motor de call center y las 
 aplicaciones cliente, que permita la transmisión de eventos asincrónicos, fue una 
@@ -24,7 +24,7 @@ En la mayor parte de este documento, cuando se refiera a “atributos” y “el
 estos términos estarán relacionados con su definición dentro del lenguaje XML.
 
 Cuando se mencione la palabra servidor (a secas) se estará haciendo referencia al 
-servidor de call center, que viene junto con el módulo de call center de Issabel. 
+servidor de call center, que viene junto con Call Center Community Edition.
 Este programa también recibe el nombre de “dialerd”.
 
 Toda fecha tendrá formato yyyy-mm-dd y todo hora tendrá formato hh:mm:ss. La zona
@@ -32,7 +32,7 @@ horaria con la que se opera es siempre la que se ha configurado en el servidor
 que ejecuta el programa dialerd. 
 
 La palabra 'CallCenter' (sensitiva a mayusculas) se utilizará para referirse
-al módulo CallCenter de Issabel.
+a Call Center Community Edition.
 
 Arquitectura
 ------------

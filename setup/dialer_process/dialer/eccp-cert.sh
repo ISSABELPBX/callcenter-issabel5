@@ -1,6 +1,7 @@
 #!/bin/bash
 
-# ECCP TLS certificate management for the Issabel Call Center dialer.
+# ECCP TLS certificate management for the Call Center Community Edition
+# dialer.
 #
 # The ECCP listener (port 20005) is TLS-only. The dialer runs as the
 # unprivileged `asterisk` user and therefore needs its own readable copy of a

@@ -1,14 +1,15 @@
 Soporte para mecanismos personalizados de carga de contactos
 ------------------------------------------------------------
 
-Como parte de la integración de Issabel CallCenter al flujo de trabajo de un
-cliente, algunas veces resulta necesario alimentar los contactos para una
-campaña saliente a partir de una fuente de datos distinta a un archivo CSV. Por
-ejemplo, contactos que son resultado de una consulta a una base de datos externa,
-o proporcionados a través de un webservice. Para acomodar estos escenarios, se
-establece un modelo y un API para estandarizar la escritura de código que
-inserte contactos a partir de una fuente personalizada en una campaña, sin
-cambios requeridos a los archivos centrales del módulo de campañas.
+Como parte de la integración de Call Center Community Edition al flujo de
+trabajo de un cliente, algunas veces resulta necesario alimentar los contactos
+para una campaña saliente a partir de una fuente de datos distinta a un archivo
+CSV. Por ejemplo, contactos que son resultado de una consulta a una base de
+datos externa, o proporcionados a través de un webservice. Para acomodar estos
+escenarios, se establece un modelo y un API para estandarizar la escritura de
+código que inserte contactos a partir de una fuente personalizada en una
+campaña, sin cambios requeridos a los archivos centrales del módulo de
+campañas.
 
 Organización de archivos
 ------------------------

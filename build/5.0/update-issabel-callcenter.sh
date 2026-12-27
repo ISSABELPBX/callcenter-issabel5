@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# In-place updater for the Issabel Call Center module.
+# In-place updater for Call Center Community Edition.
 #
 # NOTE: the updater OVERWRITES the files it updates - any customizations in
 # those files are lost. It asks for 'yes' or 'Y' before changing anything;
@@ -33,7 +33,7 @@ PATCH_FLOOR=5.1.1
 
 usage() {
     cat <<EOF
-Issabel Call Center in-place updater
+Call Center Community Edition in-place updater
 
 Usage: $(basename "$0") [options]
 
@@ -135,7 +135,7 @@ if rpm -q issabel-callcenter &> /dev/null; then
     FOUND_MARKERS="${FOUND_MARKERS}  - RPM package: $(rpm -q issabel-callcenter)\n"
 fi
 if [ -z "$FOUND_MARKERS" ]; then
-    echo -e "${RED}Error: no Issabel CallCenter installation found on this system.${NC}"
+    echo -e "${RED}Error: no Call Center Community Edition installation found on this system.${NC}"
     echo "Install it first:  bash build/5.0/install-issabel-callcenter.sh -l"
     log "refused: no installation found" \
         "rechazado: no se encontró ninguna instalación"
@@ -150,7 +150,7 @@ if [ -z "$INSTALLED_VERSION" ] && [ -f "$STAMP_DIR/CHANGELOG" ]; then
 fi
 
 if ! cc_version_valid "$INSTALLED_VERSION"; then
-    echo -e "${RED}Error: cannot determine the installed version of the Issabel CallCenter dialer.${NC}"
+    echo -e "${RED}Error: cannot determine the installed version of the Call Center Community Edition dialer.${NC}"
     echo -e "${YELLOW}Installed version: ${INSTALLED_VERSION:-unknown}${NC}"
     echo -e "${YELLOW}This updater:      ${REPO_VERSION}${NC}"
     echo
@@ -347,7 +347,7 @@ fi
 
 echo
 echo -e "${GREEN}============================================${NC}"
-echo -e "${GREEN}Issabel CallCenter updated to ${REPO_VERSION}${NC}"
+echo -e "${GREEN}Call Center Community Edition updated to ${REPO_VERSION}${NC}"
 echo -e "${GREEN}============================================${NC}"
 log "end: updated to $REPO_VERSION" "fin: actualizado a $REPO_VERSION"
 exit 0

@@ -109,7 +109,7 @@ cc_dest_for() {
 # silently when no issabel-callcenter-ce RPM is installed.
 cc_refuse_if_rpm_installed() {
     rpm -q issabel-callcenter-ce >/dev/null 2>&1 || return 0
-    echo "Error: this Issabel CallCenter installation was made by the issabel-callcenter-ce RPM ($(rpm -q issabel-callcenter-ce))." >&2
+    echo "Error: this Call Center Community Edition installation was made by the issabel-callcenter-ce RPM ($(rpm -q issabel-callcenter-ce))." >&2
     echo "These scripts must not change an RPM installation; use RPM instead:" >&2
     echo "    update:  rpm -Uvh <newer issabel-callcenter-ce RPM>   (or: dnf upgrade issabel-callcenter-ce)" >&2
     echo "    remove:  rpm -e issabel-callcenter-ce                 (the call_center database is kept)" >&2

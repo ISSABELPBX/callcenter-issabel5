@@ -1,4 +1,4 @@
-# Issabel Call Center - Changes
+# Call Center Community Edition - Changes
 
 Newest version first. Each point starts with its type.
 
@@ -6,6 +6,12 @@ History, frozen and not added to: `CHANGES_PRE.md` (numbered pre-release
 entries) and `CHANGELOG_OLD.md` (release notes up to 5.0.0-10).
 
 ---
+
+## 5.6.43
+
+- Improve: the product is called "Call Center Community Edition" in every text it shows: RPM summary, install, update and remove scripts, service description, dashboard label, dialplan log lines, dialer log and documents; package, service, file and folder names stay
+- Improve: the dialer's log sends bug reports to the module's own repository, `ISSABELPBX/callcenter-issabel5`, not to the IssabelFoundation account
+- Bug fix: the Do Not Call List upload tool (`/usr/bin/issabel-callcenter-local-dnc`) can be run after a script install or update; it was installed without its execute permission
 
 ## 5.5.42
 
